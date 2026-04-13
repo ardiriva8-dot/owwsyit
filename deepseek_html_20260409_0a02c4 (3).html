@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BeadBloom - Custom Gelang Manik-Manik | Official Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        :root {
+            --bg-primary: #fef9f7;
+            --bg-secondary: #ffffff;
+            --text-primary: #1e2a3e;
+            --text-secondary: #4a5568;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            --border-color: #f0e2e6;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+            --icon-bg: #fce4ec;
+        }
+        body.dark {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e2f;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --card-bg: #2a2a3b;
+            --header-bg: linear-gradient(135deg, #9b2f5a 0%, #6b2e4a 100%);
+            --border-color: #3a3a4e;
+            --shadow: 0 15px 35px rgba(0,0,0,0.4);
+            --icon-bg: #2d2d42;
+        }
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .dark-toggle, .cart-icon, .user-icon {
+            background: rgba(255,255,255,0.2);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+        .cart-icon { position: relative; }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1974&auto=format');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        .hero-content h1 { font-size: 3.5rem; font-weight: 800; }
+        .cta-button, .custom-hero-btn {
+            background: #ff4757;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+        .custom-hero-btn { background: #f39c12; margin-left: 15px; }
+        .shop-controls {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .search-box {
+            flex: 2;
+            min-width: 200px;
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 60px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            outline: none;
+        }
+        .search-box button {
+            background: #ff6b9d;
+            border: none;
+            padding: 0 20px;
+            color: white;
+            cursor: pointer;
+        }
+        .filter-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .filter-btn.active { background: #ff6b9d; color: white; border-color: #ff6b9d; }
+        .products { padding: 60px 0; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 2rem; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(145deg, #ffe0e7, #ffd0df);
+        }
+        /* Ilustrasi gelang manik-manik dengan CSS */
+        .bead-bracelet {
+            position: relative;
+            width: 180px;
+            height: 80px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+        .bead {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+            transition: transform 0.2s;
+        }
+        .bead:hover { transform: scale(1.1); }
+        .rainbow-beads .bead:nth-child(1) { background: #ff4d4d; }
+        .rainbow-beads .bead:nth-child(2) { background: #ff9f4d; }
+        .rainbow-beads .bead:nth-child(3) { background: #ffeb3b; }
+        .rainbow-beads .bead:nth-child(4) { background: #4caf50; }
+        .rainbow-beads .bead:nth-child(5) { background: #2196f3; }
+        .rainbow-beads .bead:nth-child(6) { background: #9c27b0; }
+        .crystal-beads .bead { background: radial-gradient(circle at 30% 30%, #fff, #b3e5fc); box-shadow: 0 0 8px rgba(255,255,255,0.8); }
+        .boho-beads .bead { background: #8d6e63; background-image: radial-gradient(circle at 10px 10px, #a1887f 2px, transparent 2px); background-size: 15px 15px; }
+        .mystic-beads .bead { background: linear-gradient(145deg, #6a1b9a, #8e24aa); box-shadow: 0 0 6px #ce93d8; }
+        .pastel-beads .bead:nth-child(1) { background: #f8bbd0; }
+        .pastel-beads .bead:nth-child(2) { background: #b3e5fc; }
+        .pastel-beads .bead:nth-child(3) { background: #c8e6c9; }
+        .pastel-beads .bead:nth-child(4) { background: #fff9c4; }
+        .pastel-beads .bead:nth-child(5) { background: #e1bee7; }
+        .neon-beads .bead { background: #ffeb3b; box-shadow: 0 0 12px #ffeb3b; animation: pulse 1.2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 2px #ffeb3b; }
+            50% { box-shadow: 0 0 14px #ffeb3b; }
+            100% { box-shadow: 0 0 2px #ffeb3b; }
+        }
+        .product-info { padding: 1.5rem; }
+        .product-title { font-size: 1.3rem; font-weight: 700; }
+        .product-price { font-size: 1.8rem; font-weight: 800; color: #ff4757; margin: 0.5rem 0; }
+        .card-actions { display: flex; gap: 0.8rem; margin-top: 1rem; }
+        .add-to-cart, .wishlist-btn {
+            flex: 1; padding: 10px; border-radius: 40px; border: none; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .add-to-cart { background: linear-gradient(135deg, #ff6b9d, #c44569); color: white; }
+        .wishlist-btn { background: var(--bg-secondary); border: 1px solid #ff6b9d; color: #ff6b9d; }
+        .wishlist-btn.active { background: #ff6b9d; color: white; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            max-width: 650px;
+            width: 90%;
+            border-radius: 30px;
+            padding: 2rem;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: var(--text-primary);
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .price-preview { background: #ff6b9d20; padding: 10px; border-radius: 20px; text-align: center; margin: 1rem 0; font-weight: bold; }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-buttons button { flex: 1; padding: 12px; border-radius: 40px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-add-custom { background: #ff6b9d; color: white; }
+        .btn-cancel { background: #ccc; color: #333; }
+        .custom-preview {
+            background: linear-gradient(145deg, #ffe6f0, #ffd0df);
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .preview-image {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .preview-image::after {
+            content: "✨";
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+        .preview-label {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.6);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            backdrop-filter: blur(2px);
+        }
+        .testimonials { background: var(--bg-secondary); padding: 60px 20px; text-align: center; }
+        .testi-container { max-width: 800px; margin: auto; }
+        .testi-slide { display: none; background: var(--card-bg); padding: 2rem; border-radius: 30px; box-shadow: var(--shadow); }
+        .testi-slide.active { display: block; animation: fade 0.5s; }
+        .testi-nav button { background: #ff6b9d; border: none; color: white; padding: 8px 20px; border-radius: 40px; margin: 0.5rem; cursor: pointer; }
+        .contact { background: linear-gradient(135deg, #667eea, #764ba2); padding: 70px 20px; color: white; text-align: center; }
+        .whatsapp-btn { background: #25D366; padding: 14px 35px; border-radius: 60px; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 24px; border-radius: 50px; z-index: 2000; opacity: 0; transition: 0.3s; pointer-events: none; }
+        .toast.show { opacity: 1; bottom: 50px; }
+        .scroll-top { position: fixed; bottom: 25px; right: 25px; background: #ff4757; width: 45px; height: 45px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; color: white; z-index: 999; }
+        @keyframes fade { from { opacity: 0; transform: translateX(20px);} to { opacity: 1; transform: translateX(0);} }
+        @media (max-width: 768px) { .nav-links { display: none; } .hero-content h1 { font-size: 2rem; } }
+        .cart-content { background: var(--card-bg); border-radius: 30px; padding: 1.5rem; }
+        .info-note { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">🌸 BeadBloom</a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Koleksi</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></div>
+                <div class="cart-icon" onclick="toggleCartModal()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="user-icon" id="userIcon" onclick="openMemberModal()">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>BeadBloom</h1>
+            <p>Gelang Manik-Manik Unik & Customizable<br>Mulai Rp5.000</p>
+            <a href="#products" class="cta-button">✨ Koleksi</a>
+            <button class="custom-hero-btn" onclick="openCustomModal()">🎨 Custom Gelang</button>
+        </div>
+    </section>
+
+    <div class="shop-controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari gelang...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-cat="all">Semua</button>
+            <button class="filter-btn" data-cat="Rainbow">🌈 Rainbow</button>
+            <button class="filter-btn" data-cat="Crystal">💎 Crystal</button>
+            <button class="filter-btn" data-cat="Boho">🌿 Boho</button>
+            <button class="filter-btn" data-cat="Mystic">🔮 Mystic</button>
+            <button class="filter-btn" data-cat="Pastel">🎀 Pastel</button>
+            <button class="filter-btn" data-cat="Neon">⚡ Neon</button>
+        </div>
+    </div>
+
+    <section id="products" class="products">
+        <h2 class="section-title">🍃 Koleksi Gelang Tangan</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- MODAL CUSTOM GELANG -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-palette"></i> Custom Gelang BeadBloom</h2>
+            <div class="custom-preview">
+                <div class="preview-image" id="previewImage">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="preview-label" id="previewLabel">✨ Gelang pilihanmu</div>
+            </div>
+
+            <div class="form-group">
+                <label>⚡ Pilihan Desain Cepat (Template)</label>
+                <select id="quickDesign">
+                    <option value="">-- Pilih template (isi otomatis) --</option>
+                    <option value="romantis">🌸 Romantis (Pink + Love Charm)</option>
+                    <option value="minimalis">⬜ Minimalis (Hitam Putih + Tanpa Aksesoris)</option>
+                    <option value="etnik">🌿 Etnik (Kayu + Coklat + Mutiara)</option>
+                    <option value="glamour">✨ Glamour (Kristal + Star Charm)</option>
+                    <option value="natural">🍃 Natural (Batu Alam + Hijau Toska)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>🧵 Jenis Manik</label>
+                <select id="customBeadType">
+                    <option value="Kayu|8000|🪵">Manik Kayu (Rp8.000)</option>
+                    <option value="Kaca|10000|🔮">Manik Kaca (Rp10.000)</option>
+                    <option value="Akrilik|7000|💎">Manik Akrilik (Rp7.000)</option>
+                    <option value="Batu Alam|12000|🪨">Manik Batu Alam (Rp12.000)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>🎨 Warna Manik</label>
+                <select id="customColor">
+                    <option value="Merah Muda|#ff69b4">Merah Muda</option>
+                    <option value="Biru Langit|#87ceeb">Biru Langit</option>
+                    <option value="Kuning Cerah|#ffd700">Kuning Cerah</option>
+                    <option value="Hijau Toska|#20b2aa">Hijau Toska</option>
+                    <option value="Ungu Lavender|#e6e6fa">Ungu Lavender</option>
+                    <option value="Hitam|#333333">Hitam</option>
+                    <option value="Putih Mutiara|#f5f5f5">Putih Mutiara</option>
+                    <option value="Coklat Kayu|#8b4513">Coklat Kayu</option>
+                    <option value="Abu-abu|#a9a9a9">Abu-abu</option>
+                    <option value="Pelangi (Mix)|linear-gradient(45deg, red,orange,yellow,green,blue,indigo,violet)">Pelangi (Mix)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>✨ Aksesoris Tambahan</label>
+                <select id="customAccessory">
+                    <option value="Tanpa Aksesoris|0|❌">Tanpa Aksesoris (+Rp0)</option>
+                    <option value="Love Charm|2000|❤️">Love Charm (+Rp2.000)</option>
+                    <option value="Star Charm|2000|⭐">Star Charm (+Rp2.000)</option>
+                    <option value="Mutiara Kecil|3000|⚪">Mutiara Kecil (+Rp3.000)</option>
+                    <option value="Gantungan Bunga|2500|🌼">Gantungan Bunga (+Rp2.500)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>📏 Ukuran (cm)</label>
+                <input type="number" id="customSize" value="17" min="14" max="22">
+            </div>
+            <div class="form-group">
+                <label>💬 Teks/Nama (opsional)</label>
+                <input type="text" id="customText" placeholder="Misal: nama, inisial, atau kata semangat">
+            </div>
+            <div class="price-preview" id="customPricePreview">💰 Estimasi Harga: Rp 8.000</div>
+            <div class="modal-buttons">
+                <button class="btn-add-custom" onclick="addCustomToCart()"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+                <button class="btn-cancel" onclick="closeCustomModal()">Batal</button>
+            </div>
+            <div class="info-note">💡 Pilih template di atas untuk isi otomatis, preview gambar akan berubah.</div>
+        </div>
+    </div>
+
+    <!-- Modal Login/Register Member DENGAN VERIFIKASI OTP -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-users"></i> Member Area</h2>
+            <div id="memberStatus"></div>
+            <div id="loginForm">
+                <div class="form-group"><label>Nama Lengkap</label><input type="text" id="regName" placeholder="Nama"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="Email"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Password"></div>
+                <div class="modal-buttons"><button class="btn-add-custom" onclick="registerMember()">Daftar</button><button class="btn-add-custom" style="background:#25D366;" id="loginBtn">Login</button><button class="btn-cancel" onclick="closeMemberModal()">Tutup</button></div>
+            </div>
+            <div id="otpForm" style="display:none;">
+                <div class="form-group"><label>🔐 Kode OTP</label><input type="text" id="otpCode" placeholder="Masukkan kode 6 digit"></div>
+                <div class="modal-buttons"><button class="btn-add-custom" id="verifyOtpBtn">Verifikasi & Login</button><button class="btn-cancel" id="cancelOtpBtn">Batal</button></div>
+            </div>
+            <div id="memberInfo" style="display:none;">
+                <p><strong>Halo, <span id="memberName"></span>!</strong> 🎉</p>
+                <p>Poin member: <span id="memberPoints">0</span></p>
+                <button class="btn-add-custom" onclick="showOrderHistory()">Riwayat Pesanan</button>
+                <button class="btn-cancel" onclick="logoutMember()">Logout</button>
+                <div id="orderHistoryList" style="margin-top:1rem; text-align:left;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal" style="display:none;">
+        <div class="cart-content" style="background:var(--card-bg); max-width:500px; width:90%; border-radius:30px; padding:1.5rem;">
+            <div style="display:flex; justify-content:space-between;"><h3>🛒 Keranjang</h3><span style="font-size:2rem; cursor:pointer;" onclick="toggleCartModal()">&times;</span></div>
+            <div id="cartItemsList"></div><div id="cartTotalPrice" style="font-weight:800; text-align:right; margin:1rem 0;"></div>
+            <button class="checkout-btn" onclick="checkoutWA()" style="width:100%; background:#25D366; padding:12px; border:none; border-radius:40px; color:white; font-weight:bold;">Pesan via WhatsApp</button>
+        </div>
+    </div>
+
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title">💬 Kata Pelanggan</h2>
+        <div class="testi-container"><div class="testi-slide active"><p class="testi-text">"Bisa custom gelang sesuai keinginan! Hasilnya lucu banget, pelayanan ramah. Makasih BeadBloom ❤️"</p><p class="testi-name">— Amanda, Jakarta</p></div>
+        <div class="testi-slide"><p class="testi-text">"Harga custom terjangkau, kualitas manik bagus. Aku pesan buat hadiah teman, dia suka!"</p><p class="testi-name">— Rina, Bandung</p></div>
+        <div class="testi-slide"><p class="testi-text">"Fitur customnya lengkap, bisa tambah charm dan tulisan. Recommended banget!"</p><p class="testi-name">— Dina, Surabaya</p></div>
+        <div class="testi-nav"><button id="prevTesti"><i class="fas fa-chevron-left"></i> Sebelum</button><button id="nextTesti">Selanjutnya <i class="fas fa-chevron-right"></i></button></div></div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>📿 Pesan Sekarang!</h2><p>Klik WhatsApp untuk order atau tanya stok custom</p>
+        <a href="https://wa.me/6283287654132?text=Halo%20BeadBloom!%20Saya%20mau%20pesan%20gelang" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp fa-lg"></i> Chat 0832-8765-4132</a>
+        <p style="margin-top: 1rem;">⭐ Gratis ongkir min. beli 10 gelang | Custom tersedia</p>
+    </section>
+
+    <div class="toast" id="toastMsg">✨ Ditambahkan!</div>
+    <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></div>
+
+    <script>
+        // Data produk dengan ilustrasi CSS
+        const productsData = [
+            { name: "Gelang Rainbow", category: "Rainbow", price: 5000, theme: "rainbow" },
+            { name: "Gelang Crystal", category: "Crystal", price: 5000, theme: "crystal" },
+            { name: "Gelang Boho", category: "Boho", price: 5000, theme: "boho" },
+            { name: "Gelang Mystic", category: "Mystic", price: 5000, theme: "mystic" },
+            { name: "Gelang Pastel", category: "Pastel", price: 5000, theme: "pastel" },
+            { name: "Gelang Neon", category: "Neon", price: 5000, theme: "neon" }
+        ];
+
+        let cart = [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist_beadbloom')) || [];
+        let currentFilter = "all";
+        let searchQuery = "";
+        let currentMember = JSON.parse(localStorage.getItem('beadbloom_member')) || null;
+        let orders = JSON.parse(localStorage.getItem('beadbloom_orders')) || [];
+        
+        // Variabel untuk OTP login
+        let pendingOtp = null;
+        let pendingOtpEmail = null;
+        let pendingOtpPass = null;
+
+        // Member functions dengan OTP
+        function updateMemberUI() {
+            if(currentMember) {
+                document.getElementById('memberInfo').style.display = 'block';
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('otpForm').style.display = 'none';
+                document.getElementById('memberName').innerText = currentMember.name;
+                document.getElementById('memberPoints').innerText = currentMember.points || 0;
+                document.getElementById('userIcon').innerHTML = `<i class="fas fa-user-check"></i>`;
+            } else {
+                document.getElementById('memberInfo').style.display = 'none';
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('otpForm').style.display = 'none';
+                document.getElementById('userIcon').innerHTML = `<i class="fas fa-user"></i>`;
+                // reset OTP pending
+                pendingOtp = null;
+                pendingOtpEmail = null;
+                pendingOtpPass = null;
+                document.getElementById('otpCode').value = '';
+            }
+        }
+
+        function registerMember() {
+            let name = document.getElementById('regName').value.trim();
+            let email = document.getElementById('regEmail').value.trim();
+            let pass = document.getElementById('regPassword').value.trim();
+            if(!name || !email || !pass) { showToast("Isi semua data!"); return; }
+            let members = JSON.parse(localStorage.getItem('beadbloom_members')) || [];
+            if(members.find(m => m.email === email)) { showToast("Email sudah terdaftar!"); return; }
+            // Registrasi tanpa verifikasi OTP (bisa ditambahkan jika perlu, tapi fokus di login)
+            let newMember = { name, email, password: pass, points: 0, orders: [], verified: true };
+            members.push(newMember);
+            localStorage.setItem('beadbloom_members', JSON.stringify(members));
+            currentMember = { name, email, points: 0, orders: [] };
+            localStorage.setItem('beadbloom_member', JSON.stringify(currentMember));
+            updateMemberUI();
+            showToast(`Selamat datang ${name}! Registrasi berhasil.`);
+            closeMemberModal();
+        }
+
+        // Fungsi untuk memulai proses login dengan OTP
+        function initiateLogin() {
+            let email = document.getElementById('regEmail').value;
+            let pass = document.getElementById('regPassword').value;
+            if(!email || !pass) { showToast("Masukkan email dan password!"); return; }
+            let members = JSON.parse(localStorage.getItem('beadbloom_members')) || [];
+            let found = members.find(m => m.email === email && m.password === pass);
+            if(!found) { showToast("Email atau password salah!"); return; }
+            // Generate OTP 6 digit
+            let otp = Math.floor(100000 + Math.random() * 900000).toString();
+            pendingOtp = otp;
+            pendingOtpEmail = email;
+            pendingOtpPass = pass;
+            // Simulasi kirim OTP via alert (bisa juga via console)
+            alert(`🔐 Kode OTP Anda: ${otp}\n(Simulasi verifikasi login)\nMasukkan kode ini untuk login.`);
+            // Tampilkan form OTP
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('otpForm').style.display = 'block';
+            document.getElementById('otpCode').value = '';
+        }
+
+        function verifyOtpAndLogin() {
+            let inputOtp = document.getElementById('otpCode').value.trim();
+            if(!pendingOtp) { showToast("Sesi OTP kadaluwarsa, silakan login ulang."); resetLoginForm(); return; }
+            if(inputOtp !== pendingOtp) { showToast("Kode OTP salah!"); return; }
+            // OTP benar, lakukan login
+            let members = JSON.parse(localStorage.getItem('beadbloom_members')) || [];
+            let found = members.find(m => m.email === pendingOtpEmail && m.password === pendingOtpPass);
+            if(found) {
+                currentMember = { name: found.name, email: found.email, points: found.points || 0, orders: found.orders || [] };
+                localStorage.setItem('beadbloom_member', JSON.stringify(currentMember));
+                updateMemberUI();
+                showToast(`Login berhasil, ${found.name}!`);
+                closeMemberModal();
+            } else {
+                showToast("Terjadi kesalahan, silakan coba lagi.");
+            }
+            resetLoginForm();
+        }
+
+        function resetLoginForm() {
+            pendingOtp = null;
+            pendingOtpEmail = null;
+            pendingOtpPass = null;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('otpForm').style.display = 'none';
+            document.getElementById('otpCode').value = '';
+        }
+
+        function logoutMember() {
+            currentMember = null;
+            localStorage.removeItem('beadbloom_member');
+            updateMemberUI();
+            showToast("Logout berhasil");
+            closeMemberModal();
+        }
+
+        function showOrderHistory() {
+            let historyDiv = document.getElementById('orderHistoryList');
+            let userOrders = orders.filter(o => o.memberEmail === currentMember?.email);
+            if(userOrders.length === 0) historyDiv.innerHTML = "<p>Belum ada pesanan.</p>";
+            else {
+                historyDiv.innerHTML = userOrders.map((ord, idx) => `<div style="border-bottom:1px solid #ccc; padding:5px;"><strong>${new Date(ord.date).toLocaleDateString()}</strong><br>Total: Rp ${ord.total.toLocaleString()}<br>${ord.items.map(i=>`${i.name} x${i.quantity}`).join(', ')}</div>`).join('');
+            }
+        }
+
+        function saveOrderToHistory(cartItems, total) {
+            if(currentMember) {
+                let order = { memberEmail: currentMember.email, date: new Date().toISOString(), items: cartItems.map(i=>({name:i.name, quantity:i.quantity, price:i.price})), total };
+                orders.push(order);
+                localStorage.setItem('beadbloom_orders', JSON.stringify(orders));
+                let pointsEarned = Math.floor(total / 1000);
+                currentMember.points = (currentMember.points || 0) + pointsEarned;
+                localStorage.setItem('beadbloom_member', JSON.stringify(currentMember));
+                let members = JSON.parse(localStorage.getItem('beadbloom_members')) || [];
+                let idx = members.findIndex(m => m.email === currentMember.email);
+                if(idx !== -1) { members[idx].points = currentMember.points; members[idx].orders = orders.filter(o=>o.memberEmail===currentMember.email); localStorage.setItem('beadbloom_members', JSON.stringify(members)); }
+                showToast(`+${pointsEarned} poin member!`);
+            }
+        }
+
+        function openMemberModal() { document.getElementById('memberModal').style.display = 'flex'; updateMemberUI(); document.getElementById('orderHistoryList').innerHTML = ''; }
+        function closeMemberModal() { document.getElementById('memberModal').style.display = 'none'; resetLoginForm(); }
+
+        // Custom preview functions
+        function updatePreview() {
+            let beadType = document.getElementById('customBeadType');
+            let beadIcon = beadType.value.split('|')[2] || '💎';
+            let colorOption = document.getElementById('customColor');
+            let colorValue = colorOption.value.split('|')[1] || colorOption.value;
+            let colorName = colorOption.options[colorOption.selectedIndex].text.split('|')[0];
+            let accessory = document.getElementById('customAccessory');
+            let accIcon = accessory.value.split('|')[2] || '';
+            let previewDiv = document.getElementById('previewImage');
+            let previewLabel = document.getElementById('previewLabel');
+            if (colorValue.includes('linear-gradient')) {
+                previewDiv.style.background = colorValue;
+                previewDiv.style.color = 'white';
+                previewDiv.innerHTML = `<i class="fas fa-gem" style="font-size:3rem;"></i>`;
+            } else {
+                previewDiv.style.background = colorValue;
+                previewDiv.style.color = '#333';
+                previewDiv.innerHTML = `<span style="font-size:3rem;">${beadIcon}</span>`;
+            }
+            previewDiv.style.borderRadius = '50%';
+            previewDiv.style.width = '130px';
+            previewDiv.style.height = '130px';
+            previewDiv.style.display = 'flex';
+            previewDiv.style.alignItems = 'center';
+            previewDiv.style.justifyContent = 'center';
+            let accessoryText = accessory.value.split('|')[0];
+            let accessoryShow = accessoryText !== "Tanpa Aksesoris" ? ` + ${accessoryText}` : '';
+            previewLabel.innerHTML = `${beadIcon} ${beadType.value.split('|')[0]} · ${colorName} ${accessoryShow}`;
+        }
+        function updateCustomPrice() {
+            let beadType = document.getElementById('customBeadType');
+            let basePrice = parseInt(beadType.value.split('|')[1]) || 0;
+            let accessory = document.getElementById('customAccessory');
+            let addPrice = parseInt(accessory.value.split('|')[1]) || 0;
+            let total = basePrice + addPrice;
+            document.getElementById('customPricePreview').innerHTML = `💰 Estimasi Harga: Rp ${total.toLocaleString()}`;
+            updatePreview();
+        }
+        function applyQuickDesign() {
+            let design = document.getElementById('quickDesign').value;
+            if (!design) return;
+            switch(design) {
+                case 'romantis':
+                    document.getElementById('customBeadType').value = "Kaca|10000|🔮";
+                    document.getElementById('customColor').value = "Merah Muda|#ff69b4";
+                    document.getElementById('customAccessory').value = "Love Charm|2000|❤️";
+                    break;
+                case 'minimalis':
+                    document.getElementById('customBeadType').value = "Akrilik|7000|💎";
+                    document.getElementById('customColor').value = "Hitam|#333333";
+                    document.getElementById('customAccessory').value = "Tanpa Aksesoris|0|❌";
+                    break;
+                case 'etnik':
+                    document.getElementById('customBeadType').value = "Kayu|8000|🪵";
+                    document.getElementById('customColor').value = "Coklat Kayu|#8b4513";
+                    document.getElementById('customAccessory').value = "Mutiara Kecil|3000|⚪";
+                    break;
+                case 'glamour':
+                    document.getElementById('customBeadType').value = "Kaca|10000|🔮";
+                    document.getElementById('customColor').value = "Putih Mutiara|#f5f5f5";
+                    document.getElementById('customAccessory').value = "Star Charm|2000|⭐";
+                    break;
+                case 'natural':
+                    document.getElementById('customBeadType').value = "Batu Alam|12000|🪨";
+                    document.getElementById('customColor').value = "Hijau Toska|#20b2aa";
+                    document.getElementById('customAccessory').value = "Tanpa Aksesoris|0|❌";
+                    break;
+                default: break;
+            }
+            updateCustomPrice();
+            document.getElementById('quickDesign').value = "";
+        }
+        document.getElementById('customBeadType').addEventListener('change', updateCustomPrice);
+        document.getElementById('customColor').addEventListener('change', updateCustomPrice);
+        document.getElementById('customAccessory').addEventListener('change', updateCustomPrice);
+        document.getElementById('quickDesign').addEventListener('change', applyQuickDesign);
+        function openCustomModal() { document.getElementById('customModal').style.display = 'flex'; updateCustomPrice(); }
+        function closeCustomModal() { document.getElementById('customModal').style.display = 'none'; }
+        function addCustomToCart() {
+            let beadTypeElem = document.getElementById('customBeadType');
+            let beadTypeName = beadTypeElem.value.split('|')[0];
+            let beadPrice = parseInt(beadTypeElem.value.split('|')[1]);
+            let colorElem = document.getElementById('customColor');
+            let colorName = colorElem.options[colorElem.selectedIndex].text.split('|')[0];
+            let accessoryVal = document.getElementById('customAccessory');
+            let accessoryName = accessoryVal.value.split('|')[0];
+            let addPrice = parseInt(accessoryVal.value.split('|')[1]) || 0;
+            let size = document.getElementById('customSize').value;
+            let text = document.getElementById('customText').value;
+            let totalPrice = beadPrice + addPrice;
+            let customName = `Custom Gelang (${beadTypeName}, ${colorName})` + (accessoryName !== "Tanpa Aksesoris" ? ` + ${accessoryName}` : '') + (text ? ` - "${text}"` : '');
+            let details = `Jenis: ${beadTypeName}, Warna: ${colorName}, Aksesoris: ${accessoryName}, Ukuran: ${size}cm, Teks: ${text || '-'}`;
+            cart.push({ name: customName, price: totalPrice, quantity: 1, isCustom: true, details: details });
+            saveCart(); updateCartUI(); showToast(`🎨 Custom gelang ditambahkan!`); closeCustomModal();
+            document.getElementById('customBeadType').value = "Kayu|8000|🪵";
+            document.getElementById('customColor').value = "Merah Muda|#ff69b4";
+            document.getElementById('customAccessory').value = "Tanpa Aksesoris|0|❌";
+            document.getElementById('customSize').value = "17";
+            document.getElementById('customText').value = "";
+            updateCustomPrice();
+        }
+
+        // Render produk dengan ilustrasi CSS
+        function renderProducts() {
+            let grid = document.getElementById('productsGrid');
+            let filtered = productsData.filter(p => (currentFilter === "all" || p.category === currentFilter) && p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            if(filtered.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center;">Tidak ada gelang yang cocok 😢</div>`; return; }
+            grid.innerHTML = filtered.map(prod => {
+                let beadClass = "";
+                if(prod.theme === "rainbow") beadClass = "rainbow-beads";
+                else if(prod.theme === "crystal") beadClass = "crystal-beads";
+                else if(prod.theme === "boho") beadClass = "boho-beads";
+                else if(prod.theme === "mystic") beadClass = "mystic-beads";
+                else if(prod.theme === "pastel") beadClass = "pastel-beads";
+                else if(prod.theme === "neon") beadClass = "neon-beads";
+                let beadsHtml = '';
+                for(let i=0; i<6; i++) { beadsHtml += `<div class="bead"></div>`; }
+                return `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="bead-bracelet ${beadClass}">
+                                ${beadsHtml}
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${prod.name}</h3>
+                            <div class="product-price">Rp ${prod.price.toLocaleString()}</div>
+                            <div class="card-actions">
+                                <button class="add-to-cart" onclick='addStandardToCart("${prod.name}", ${prod.price})'><i class="fas fa-cart-plus"></i> Keranjang</button>
+                                <button class="wishlist-btn ${wishlist.includes(prod.name) ? 'active' : ''}" onclick='toggleWishlist("${prod.name}")'><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        window.addStandardToCart = function(name, price) {
+            let existing = cart.find(item => item.name === name && !item.isCustom);
+            if(existing) existing.quantity += 1;
+            else cart.push({ name, price, quantity: 1, isCustom: false });
+            saveCart(); updateCartUI(); showToast(`✓ ${name} ditambahkan ke keranjang`);
+        };
+        window.toggleWishlist = function(name) {
+            if(wishlist.includes(name)) { wishlist = wishlist.filter(n => n !== name); showToast(`❤️ ${name} dihapus dari favorit`); }
+            else { wishlist.push(name); showToast(`💖 ${name} ditambahkan ke wishlist`); }
+            localStorage.setItem('wishlist_beadbloom', JSON.stringify(wishlist));
+            renderProducts();
+        };
+        function saveCart() { localStorage.setItem('beadbloom_cart', JSON.stringify(cart)); }
+        function loadCart() { let saved = localStorage.getItem('beadbloom_cart'); if(saved) cart = JSON.parse(saved); else cart = []; updateCartUI(); }
+        function updateCartUI() { let count = cart.reduce((s,i)=> s+i.quantity,0); document.getElementById('cartCount').innerText = count; if(document.getElementById('cartModal').style.display === 'flex') displayCartItems(); }
+        function displayCartItems() {
+            let container = document.getElementById('cartItemsList');
+            let totalSpan = document.getElementById('cartTotalPrice');
+            if(cart.length === 0) { container.innerHTML = '<div style="text-align:center; padding:1rem;">Keranjang kosong</div>'; totalSpan.innerText = ''; return; }
+            let html = '', total = 0;
+            cart.forEach((item, idx) => { let sub = item.price * item.quantity; total += sub; html += `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #ccc; padding:8px 0;"><div><strong>${item.name}</strong> x${item.quantity} ${item.isCustom ? `<br><small>${item.details}</small>` : ''}<br><span style="color:#ff4757;">Rp ${item.price.toLocaleString()}/pcs</span></div><div>Rp ${sub.toLocaleString()} <button style="background:none; border:none; color:red; margin-left:10px;" onclick="removeCartItem(${idx})"><i class="fas fa-trash"></i></button></div></div>`; });
+            container.innerHTML = html; totalSpan.innerHTML = `Total: Rp ${total.toLocaleString()}`;
+        }
+        window.removeCartItem = function(idx) { cart.splice(idx,1); saveCart(); updateCartUI(); displayCartItems(); };
+        window.toggleCartModal = function() { let modal = document.getElementById('cartModal'); if(modal.style.display === 'flex') modal.style.display = 'none'; else { displayCartItems(); modal.style.display = 'flex'; } };
+        window.checkoutWA = function() {
+            if(cart.length === 0) { showToast("Keranjang kosong!"); return; }
+            let total = cart.reduce((s,i)=> s + (i.price*i.quantity),0);
+            let msg = "Halo BeadBloom! Saya ingin pesan:%0A";
+            cart.forEach(item => { msg += `- ${item.name} : ${item.quantity} pcs x Rp ${item.price.toLocaleString()} = Rp ${(item.price*item.quantity).toLocaleString()}`; if(item.isCustom) msg += ` (${item.details})`; msg += `%0A`; });
+            msg += `%0ATotal: Rp ${total.toLocaleString()}%0A%0ATerima kasih.`;
+            window.open(`https://wa.me/6283287654132?text=${msg}`, '_blank');
+            if(currentMember) saveOrderToHistory(cart, total);
+            cart = []; saveCart(); updateCartUI(); toggleCartModal(); showToast("Pesanan dikirim, cek WhatsApp!");
+        };
+        function showToast(msg) { let toast = document.getElementById('toastMsg'); toast.innerText = msg; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),2000); }
+
+        // Dark mode, filter, search, testimoni
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('darkMode_beadbloom', document.body.classList.contains('dark')); let icon = darkToggle.querySelector('i'); if(document.body.classList.contains('dark')) icon.classList.replace('fa-moon','fa-sun'); else icon.classList.replace('fa-sun','fa-moon'); });
+        if(localStorage.getItem('darkMode_beadbloom') === 'true') { document.body.classList.add('dark'); darkToggle.querySelector('i').classList.replace('fa-moon','fa-sun'); }
+        document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.cat; renderProducts(); }); });
+        document.getElementById('searchBtn').addEventListener('click', () => { searchQuery = document.getElementById('searchInput').value; renderProducts(); });
+        document.getElementById('searchInput').addEventListener('keyup', (e) => { if(e.key==='Enter') { searchQuery = e.target.value; renderProducts(); } });
+        let testiIndex = 0, slides = document.querySelectorAll('.testi-slide');
+        function showTesti(n) { slides.forEach(s=>s.classList.remove('active')); testiIndex = (n+slides.length)%slides.length; slides[testiIndex].classList.add('active'); }
+        document.getElementById('prevTesti').addEventListener('click',()=>showTesti(testiIndex-1));
+        document.getElementById('nextTesti').addEventListener('click',()=>showTesti(testiIndex+1));
+        window.addEventListener('scroll', () => { let btn = document.querySelector('.scroll-top'); btn.style.display = window.scrollY > 400 ? 'flex' : 'none'; });
+        
+        // Event binding untuk tombol login dan verifikasi OTP
+        document.getElementById('loginBtn').addEventListener('click', initiateLogin);
+        document.getElementById('verifyOtpBtn').addEventListener('click', verifyOtpAndLogin);
+        document.getElementById('cancelOtpBtn').addEventListener('click', resetLoginForm);
+        
+        loadCart(); renderProducts(); updateMemberUI();
+        window.onclick = function(e) { if(e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+    </script>
+</body>
+</html>
